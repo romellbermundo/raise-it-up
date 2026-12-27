@@ -10,8 +10,6 @@
 
 </div>
 
-> **Deployment note:** The live link works after GitHub Pages is switched on. See [Publishing](#-publishing-on-github-pages).
-
 ---
 
 ## 📑 Table of Contents
@@ -222,6 +220,11 @@ Songs and videos belong to their artists, composers and publishers. This page on
 ---
 
 ## 🏷️ Version History
+
+### v3.0.1 — Clear lyrics
+
+- YouTube captions are switched off, so they don't cover the lyrics.
+- A short message shows while a song loads or an ad runs.
 
 ### v3.0.0 — Press play
 

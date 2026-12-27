@@ -159,12 +159,15 @@ const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const pick=i=>{
   if(live&&songs[i].yt){
     show(i);
-    if(ready)player.loadVideoById(songs[i].yt);
+    if(ready){$('status').textContent=wait;player.loadVideoById(songs[i].yt)}
     if(getComputedStyle($('now')).position!=='sticky')$('now').scrollIntoView({block:'start',behavior:still?'auto':'smooth'});
     return;
   }
   show(i);const d=$('disc');d.classList.remove('spin');d.getBoundingClientRect();d.classList.add('spin');d.scrollIntoView({block:'start',behavior:still?'auto':'smooth'});
 };
+const wait='Starting… YouTube may show an ad first.';
+// YouTube may switch captions on from the viewer's own settings, and they would cover the lyrics.
+const captionsOff=()=>{try{player.unloadModule('captions');player.unloadModule('cc')}catch(e){}};
 const step=n=>{const p=order.indexOf(cur);pick(order[(p+n+order.length)%order.length])};
 songs.forEach((s,i)=>{
   const li=document.createElement('li'),b=document.createElement('button'),c=document.createElement('b'),t=document.createElement('span'),a=document.createElement('small');
@@ -185,7 +188,7 @@ hot?.snapshot?.(()=>({cur,q:$('find').value}));
 hot?.ready?hot.ready(boot):boot(hot?.data);
 $('next').onclick=()=>step(1);
 $('prev').onclick=()=>step(-1);
-$('play').onclick=()=>{if(ready)player.getPlayerState()===YT.PlayerState.PLAYING?player.pauseVideo():player.playVideo()};
+$('play').onclick=()=>{if(ready)player.getPlayerState()===YT.PlayerState.PLAYING?player.pauseVideo():($('status').textContent=wait,player.playVideo())};
 $('shuffle').onclick=()=>{
   for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
   if(order[0]===cur)order.push(order.shift());
@@ -202,12 +205,13 @@ window.onYouTubeIframeAPIReady=()=>{
   live=true;document.body.classList.add('live');show(cur);$('status').textContent='Loading player…';
   player=new YT.Player('player',{
     videoId:songs[cur].yt,
-    playerVars:{playsinline:1,rel:0},
+    playerVars:{playsinline:1,rel:0,cc_load_policy:0},
     events:{
       onReady:()=>{ready=true;$('status').textContent='Press Play to start.';if(player.getVideoData?.().video_id!==songs[cur].yt)player.cueVideoById(songs[cur].yt)},
+      onApiChange:captionsOff,
       onStateChange:e=>{
         const on=e.data===YT.PlayerState.PLAYING;
-        if(on){fails=0;$('status').textContent=''}
+        if(on){captionsOff();fails=0;$('status').textContent=''}
         if(on||e.data===YT.PlayerState.PAUSED||e.data===YT.PlayerState.ENDED){$('play').textContent=on?'Pause':'Play';$('disc').classList.toggle('on',on)}
         if(e.data===YT.PlayerState.ENDED)step(1);
       },
