@@ -6,9 +6,11 @@
 
 *Contemporary Christian and gospel favourites in one jukebox.*
 
-[📦 Source Code](https://github.com/romellbermundo/raise-it-up)
+[🌐 Open Christian Jukebox](https://romellbermundo.github.io/raise-it-up/) · [📦 Source Code](https://github.com/romellbermundo/raise-it-up)
 
 </div>
+
+> **Deployment note:** The live link works after GitHub Pages is switched on. See [Publishing](#-publishing-on-github-pages).
 
 ---
 
@@ -19,6 +21,7 @@
 - [Features](#-features)
 - [Song List](#-song-list)
 - [Getting Started](#-getting-started)
+- [Publishing on GitHub Pages](#-publishing-on-github-pages)
 - [Under the Hood](#-under-the-hood)
 - [Make It Yours](#-make-it-yours)
 - [Privacy and Limitations](#-privacy-and-limitations)
@@ -29,7 +32,7 @@
 
 ## 📖 About
 
-**Christian Jukebox** is a small web page with 60 songs: 20 from Romell's own music folder and 40 more in the same style. Pick a title and open it on YouTube, usually as a lyric video, so the music starts without a long intro.
+**Christian Jukebox** is a small web page with 60 songs: 20 from Romell's own music folder and 40 more in the same style. Press Play once and the songs keep going. Most play as lyric videos, so the music starts without a long intro.
 
 ---
 
@@ -39,29 +42,30 @@
 OPEN THE PAGE
       │
       ▼
- PICK A SONG  ◄──────────┐
+  PRESS PLAY  ◄──────────┐
       │                  │
       ▼                  │
- RECORD SPINS            │
+ SONG FINISHES           │
       │                  │
       ▼                  │
- PLAY ON YOUTUBE         │
-      │                  │
-      ▼                  │
- COME BACK FOR MORE ─────┘
+ NEXT SONG LOADS ────────┘
 ```
 
 ---
 
 ## ✨ Features
 
-- **▶ Play on YouTube:** one tap opens the chosen video.
-- **📝 Lyric videos first:** 54 of the 60 songs open a lyric video.
-- **🎧 Other apps:** buttons to find the same song on Spotify or Apple Music.
+- **▶ Autoplay next:** when a song ends, the next one starts. After the last, it loops to the first.
+- **⏭ Back and Next:** move through the list.
+- **🔀 Shuffle:** mix the order and start fresh.
+- **👆 Tap a title:** jump straight to any song.
+- **⚠ Skip on error:** a video that can't play in the page is passed over.
+- **📝 Lyric videos first:** 54 of the 60 songs use a lyric video.
+- **🎧 Other apps:** buttons to open the song in YouTube, or find it on Spotify or Apple Music.
 - **🔎 Search:** find a song by title or artist.
-- **🎲 Surprise me:** picks a random song.
 - **🎵 Two lists:** "Your songs" and "More like these".
-- **📱 Made for phones:** large buttons and a single-column layout on small screens.
+- **📱 Made for phones:** large buttons, and on tall screens the video stays in view while you browse.
+- **🔗 Share with your friends:** one tap to share or copy the link.
 
 ---
 
@@ -137,18 +141,31 @@ OPEN THE PAGE
 | K5 | The River | Jordan Feliz |
 | K6 | Your Way's Better | Forrest Frank |
 
-♪ = not a lyric video. These open an official audio, a music video or another upload.
+♪ = not a lyric video. These use an official audio, a music video or another upload.
 
 ---
 
 ## 🚀 Getting Started
 
-No install, build step or account is needed. Download the repository and open `index.html` in a browser, or clone it:
+No install, build step or account is needed. To run it on your computer (with Python 3):
 
 ```bash
 git clone https://github.com/romellbermundo/raise-it-up.git
 cd raise-it-up
+python3 -m http.server 8000
 ```
+
+Then open [http://localhost:8000](http://localhost:8000). If you double-click `index.html` instead, the buttons open YouTube, because YouTube's player expects a web address.
+
+---
+
+## 🌐 Publishing on GitHub Pages
+
+1. Make the repository **Public** (needed for Pages on the free GitHub plan).
+2. Open **Settings → Pages**.
+3. Under **Source**, choose **Deploy from a branch**.
+4. Pick **main** and **/ (root)**, then **Save**.
+5. Wait a few minutes, then open the live link.
 
 ---
 
@@ -159,10 +176,18 @@ The code lives in `index.html`: HTML, CSS and plain JavaScript.
 | Piece | Job |
 |---|---|
 | `songs` | The list: title, artist, YouTube video ID |
-| `code(i)` | Turns a position into a jukebox code, such as A1 |
+| `order` | The play order, as positions in `songs` |
+| `cur` | The song in the window |
 | `show(i)` | Puts a song in the window and builds its links |
-| `pick(i)` | Shows the song and spins the record |
+| `pick(i)` | Shows a song and plays it |
+| `step(n)` | Moves forward or back in `order`, wrapping around both ends |
+| `onStateChange` | Calls `step(1)` when a video ends |
+| `onError` | Skips a broken video, and stops after every song has failed |
 | `filter()` | Hides the songs that don't match the search |
+
+**The key idea:** Shuffle rearranges `order`, not `songs`, so the list on screen stays put while the play order changes.
+
+The player itself is the [YouTube IFrame Player API](https://developers.google.com/youtube/iframe_api_reference). Where it can't load, the page falls back to buttons that open YouTube.
 
 ---
 
@@ -174,29 +199,34 @@ Add a line to `songs` in `index.html`:
 {title:"Song title",artist:"Artist",yt:"VIDEO_ID",pick:1},
 ```
 
-- The video ID is the part after `v=` in a YouTube link. Without `yt`, the button opens a YouTube search instead.
+- The video ID is the part after `v=` in a YouTube link. Without `yt`, the button opens a YouTube search and autoplay leaves the song out.
 - `pick:1` puts the song under "More like these". Leave it out for "Your songs", and keep those lines at the top of the list.
 
 ---
 
 ## 🔒 Privacy and Limitations
 
-- The page asks for no sign-in and stores no personal data. Fonts load from Google Fonts.
-- Songs open in YouTube, Spotify or Apple Music. They don't play inside the page, and there is no autoplay to the next song.
+- The page itself asks for no sign-in and saves nothing. The embedded YouTube player follows YouTube's own privacy terms and may show ads. Fonts load from Google Fonts.
 - An internet connection is required to play songs.
 - Videos can be removed or blocked by their owners or by region.
+- Phones may pause playback when the screen locks or you switch apps.
 
 ---
 
 ## 🙏 Credits
 
-Songs and videos belong to their artists, composers and publishers. This page only links to them.
+Songs and videos belong to their artists, composers and publishers. This page only plays them through YouTube.
 
 **Project:** Romell Bermundo, built with help from Claude.
 
 ---
 
 ## 🏷️ Version History
+
+### v3.0.0 — Press play
+
+- Songs play inside the page, one after another, with Back, Play, Next and Shuffle.
+- Added a share button.
 
 ### v2.0.0 — Christian Jukebox
 
