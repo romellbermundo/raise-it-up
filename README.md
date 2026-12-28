@@ -61,7 +61,7 @@ OPEN THE PAGE
 - **📝 Lyric videos first:** 54 of the 60 songs use a lyric video.
 - **🎧 Other apps:** buttons to open the song in YouTube, or find it on Spotify or Apple Music.
 - **🔎 Search:** find a song by title or artist.
-- **🐟 Deep water design:** a school of glowing fish circles an upright gold cross, and swims faster while a song plays.
+- **🐟 Deep water design:** the "t" in the title is a gold cross, and a school of glowing fish circles the name. It swims faster while a song plays.
 - **🎵 Two lists:** "Your songs" and "More like these".
 - **📱 Made for phones:** large buttons, and on tall screens the video stays in view while you browse.
 - **🔗 Share with your friends:** one tap to share or copy the link.
@@ -222,6 +222,10 @@ Songs and videos belong to their artists, composers and publishers. This page on
 ---
 
 ## 🏷️ Version History
+
+### v4.1.0 — One line
+
+- The title is on one line in a new font, with the cross as its "t". The fish now circle the whole name.
 
 ### v4.0.0 — Deep water
 
