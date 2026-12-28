@@ -59,7 +59,6 @@ OPEN THE PAGE
 - **👆 Tap a title:** jump straight to any song.
 - **⚠ Skip on error:** a video that can't play in the page is passed over.
 - **📝 Lyric videos first:** 54 of the 60 songs use a lyric video.
-- **🎧 Other apps:** buttons to open the song in YouTube, or find it on Spotify or Apple Music.
 - **🔎 Search:** find a song by title or artist.
 - **🐟 Deep water design:** the "t" in the title is a gold cross, and a school of glowing fish circles the name. It swims faster while a song plays.
 - **🎵 Two lists:** "Your songs" and "More like these".
@@ -154,7 +153,7 @@ cd raise-it-up
 python3 -m http.server 8000
 ```
 
-Then open [http://localhost:8000](http://localhost:8000). If you double-click `index.html` instead, the buttons open YouTube, because YouTube's player expects a web address.
+Then open [http://localhost:8000](http://localhost:8000). If you double-click `index.html` instead, the button opens the live site, because YouTube's player expects a web address.
 
 ---
 
@@ -177,7 +176,7 @@ The code lives in `index.html`: HTML, CSS and plain JavaScript.
 | `songs` | The list: title, artist, YouTube video ID |
 | `order` | The play order, as positions in `songs` |
 | `cur` | The song in the window |
-| `show(i)` | Puts a song in the window and builds its links |
+| `show(i)` | Puts a song in the window |
 | `pick(i)` | Shows a song and plays it |
 | `step(n)` | Moves forward or back in `order`, wrapping around both ends |
 | `onStateChange` | Calls `step(1)` when a video ends |
@@ -187,7 +186,7 @@ The code lives in `index.html`: HTML, CSS and plain JavaScript.
 
 **The key idea:** Shuffle rearranges `order`, not `songs`, so the list on screen stays put while the play order changes.
 
-The player itself is the [YouTube IFrame Player API](https://developers.google.com/youtube/iframe_api_reference). Where it can't load, the page falls back to buttons that open YouTube.
+The player itself is the [YouTube IFrame Player API](https://developers.google.com/youtube/iframe_api_reference). Where it can't load, the page falls back to a button that opens the live site at the chosen song.
 
 ---
 
@@ -199,7 +198,7 @@ Add a line to `songs` in `index.html`:
 {title:"Song title",artist:"Artist",yt:"VIDEO_ID",pick:1},
 ```
 
-- The video ID is the part after `v=` in a YouTube link. Without `yt`, the button opens a YouTube search and autoplay leaves the song out.
+- The video ID is the part after `v=` in a YouTube link.
 - `pick:1` puts the song under "More like these". Leave it out for "Your songs", and keep those lines at the top of the list.
 
 ---
@@ -222,6 +221,10 @@ Songs and videos belong to their artists, composers and publishers. This page on
 ---
 
 ## 🏷️ Version History
+
+### v4.2.0 — Stay in the jukebox
+
+- Removed the YouTube, Spotify and Apple Music buttons. Songs play right in the page.
 
 ### v4.1.0 — One line
 
