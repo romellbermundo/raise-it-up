@@ -3,84 +3,80 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Christian jukebox</title>
-<meta name="claude:search" content="A jukebox of contemporary Christian and gospel songs, drawn as a red, gold and teal machine with a spinning record. Search or pick a title strip, then open the song in YouTube, mostly as a lyric video, or find it in Spotify or Apple Music. Also a worship playlist or song list.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;700&family=Bungee&display=swap">
+<meta name="claude:search" content="A sleek modern jukebox of contemporary Christian and gospel songs, set in deep water with a school of glowing fish circling an upright gold cross. Search or pick a song, then open it in YouTube, mostly as a lyric video, or find it in Spotify or Apple Music. Also a worship playlist or song list.">
+<meta name="theme-color" content="#03141d">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700&family=Syne:wght@700;800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffc21a,#4a0d12);--ink:light-dark(#2a0a0c,#fff3d6);--red:#d3211d;--deep:#8f1015;--sun:#ffc21a;--sky:#0a7486;--cream:#fff6df;--dark:#2a0a0c}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#03141d;--deep:#062534;--glass:#0c3445;--line:#ffffff1f;--ink:#f3f8f6;--soft:#a9c6cc;--gold:#ffcf6b;--coral:#ff7a59}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:Bungee,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
-a,button{font:700 17px/1.2 Barlow,system-ui,sans-serif;cursor:pointer}
-:focus-visible{outline:4px solid var(--sky);outline-offset:3px}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Syne,Figtree,sans-serif;font-weight:800;line-height:1.05;margin:0;letter-spacing:-.02em}
+a,button{font:700 16px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-main{max-width:1000px;margin:auto;padding:24px 16px 40px}
-.box{background:var(--red);border:8px solid #e8eaec;outline:3px solid var(--dark);border-radius:200px 200px 28px 28px;overflow:clip;color:var(--cream)}
-.top{text-align:center;padding:36px 20px 24px;background:repeating-conic-gradient(from 0deg at 50% 100%,var(--red) 0 7.5deg,var(--deep) 0 15deg)}
-h1{font-size:clamp(28px,7.5vw,52px);color:var(--sun);text-shadow:0 3px 0 var(--dark)}
-.disc{display:block;width:min(270px,68%);margin:20px auto 0}
-.disc.spin{animation:s 1.4s cubic-bezier(.2,.7,.2,1)}@keyframes s{from{transform:rotate(-540deg)}}
-.disc.on{animation:t 4s linear infinite}@keyframes t{to{transform:rotate(360deg)}}
-.now{background:var(--dark);padding:22px 20px 18px;text-align:center;border-top:6px solid var(--sun)}
-.links{background:var(--dark);padding:0 20px 22px;border-bottom:6px solid var(--sun)}
-.now h2{font-size:clamp(22px,5.5vw,34px);overflow-wrap:break-word}
-.now p{margin:6px 0 0}
-.go{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.go a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:10px 18px;border-radius:12px;background:var(--cream);color:var(--dark);text-decoration:none}
-.go a:first-child{background:var(--sun);flex:1 0 100%;max-width:420px;min-height:56px;font-size:20px}
+main{max-width:1000px;margin:auto;padding:20px 12px 40px}
+.box{position:relative;border-radius:190px 190px 30px 30px;padding:3px;background:linear-gradient(180deg,var(--gold),var(--coral) 22%,#1f7f92 55%,#0f4557);box-shadow:0 0 50px #ff7a5933,0 0 130px #1f7f9240}
+.in{border-radius:187px 187px 27px 27px;background:var(--deep);overflow:clip}
+.hero{position:relative;height:clamp(350px,48vw,440px);background:radial-gradient(ellipse at 50% 62%,#14687a 0,#0a3c4e 42%,var(--deep) 78%);scroll-margin-top:12px}
+.hero::before{content:"";position:absolute;inset:0;background:conic-gradient(from 150deg at 50% -12%,transparent 0 8deg,#ffffff1c 13deg,transparent 18deg 24deg,#ffffff26 31deg,transparent 37deg 43deg,#ffffff18 48deg,transparent 54deg);-webkit-mask:linear-gradient(#000,transparent 88%);mask:linear-gradient(#000,transparent 88%)}
+#sea,.cross{position:absolute;inset:0;width:100%;height:100%}
+h1{position:absolute;inset:34px 0 auto;text-align:center;font-size:clamp(27px,5vw,44px);z-index:1}
+.cross{inset:auto;left:50%;top:62%;width:64px;height:96px;transform:translate(-50%,-50%);filter:drop-shadow(0 0 16px #ffcf6b99)}
+.now{background:#04202c;padding:22px 16px 18px;text-align:center;border-top:1px solid var(--line)}
+.now h2{font-size:clamp(23px,5.5vw,34px);overflow-wrap:break-word}
+.now p{margin:5px 0 0;color:var(--soft)}
+.links{background:#04202c;padding:2px 16px 22px}
+.go{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.go a{display:flex;align-items:center;justify-content:center;min-height:46px;padding:9px 18px;border-radius:99px;border:1px solid #ffffff40;color:var(--ink);text-decoration:none}
+.go a:first-child{flex:1 0 100%;max-width:420px;min-height:56px;font-size:19px;border:0;background:linear-gradient(100deg,var(--gold),var(--coral));color:#2b0e04}
 .player{display:none}
 .live .player{display:block}
 .live .now{padding:12px 12px 10px}
-.live .now h2{font-size:clamp(18px,4.6vw,26px)}
+.live .now h2{font-size:clamp(20px,4.6vw,27px)}
 .live .now #artist{margin:2px 0 0;font-size:16px}
-.screen{max-width:min(620px,60vh);margin:0 auto 10px;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden}
+.screen{max-width:min(620px,60vh);margin:0 auto 12px;aspect-ratio:16/9;background:#000;border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 12px 40px #0008}
 .screen iframe,#player{display:block;width:100%;height:100%;border:0}
-.live .keys{display:grid}
-.keys{grid-template-columns:1fr 1.4fr 1fr 1fr;gap:8px;max-width:620px;margin:10px auto 0}
-.keys button{font-size:16px;min-height:46px;padding:6px 2px;border:0;border-radius:12px;background:var(--cream);color:var(--dark)}
-.keys #play{background:var(--sun)}
+.live .keys{display:flex}
+.keys{gap:14px;align-items:center;justify-content:center;margin:12px auto 0}
+.keys button{display:grid;place-items:center;width:50px;height:50px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--glass);color:var(--ink)}
+.keys svg{width:22px;height:22px;fill:currentColor}
+#play{width:64px;height:64px;border:0;background:linear-gradient(140deg,var(--gold),var(--coral));color:#2b0e04;box-shadow:0 6px 26px #ff7a5966}
+#play svg{width:28px;height:28px}
+#play .b,#play.on .a{display:none}#play.on .b{display:block}
 .now #status{margin:8px 0 0;font-size:15px}.now #status:empty{display:none}
 .live .links{padding-top:8px}
-.live .go a,.live .go a:first-child{flex:0 1 auto;min-height:44px;padding:8px 14px;font-size:16px;background:none;border:2px solid var(--cream);color:var(--cream)}
+.live .go a,.live .go a:first-child{flex:0 1 auto;min-height:44px;padding:8px 14px;font-size:15px;background:none;border:1px solid #ffffff40;color:var(--ink)}
 @media(min-height:720px){.live .now{position:sticky;top:0;z-index:2}}
 </style>
-<main><div class="box">
-<div class="top"><h1>Christian<br>jukebox</h1>
-<svg class="disc" id="disc" viewBox="0 0 200 200" aria-hidden="true">
-<circle cx="100" cy="100" r="98" fill="#e8eaec"/><circle cx="100" cy="100" r="93" fill="#1b1012"/>
-<g fill="none" stroke="#54383c"><circle cx="100" cy="100" r="85"/><circle cx="100" cy="100" r="77"/><circle cx="100" cy="100" r="69"/><circle cx="100" cy="100" r="61"/></g>
-<path d="M100 100 60 18A92 92 0 0 1 82 10Z M100 100 140 182A92 92 0 0 1 118 190Z" fill="#fff" opacity=".16"/>
-<circle cx="100" cy="100" r="52" fill="#0c8fa3"/>
-<path d="M93 60h14v20h20v14h-20v46H93V94H73V80h20Z" fill="#ffc21a"/><circle cx="100" cy="100" r="5" fill="#1b1012"/>
-</svg></div>
+<main><div class="box"><div class="in">
+<div class="hero" id="hero"><canvas id="sea" aria-hidden="true"></canvas><h1>Christian<br>jukebox</h1>
+<svg class="cross" viewBox="0 0 64 96" aria-hidden="true"><defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#fff3cf"/><stop offset="1" stop-color="#ffbf4d"/></linearGradient></defs><path d="M27 3h10a2 2 0 0 1 2 2v20h20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H39v52a2 2 0 0 1-2 2H27a2 2 0 0 1-2-2V39H5a2 2 0 0 1-2-2V27a2 2 0 0 1 2-2h20V5a2 2 0 0 1 2-2Z" fill="url(#g)"/></svg></div>
 <section class="now" id="now"><div class="player screen"><div id="player"></div></div><h2 id="title">Holding On (Praise God)</h2><p id="artist">Jon Reddick</p>
-<div class="player keys"><button id="prev">Back</button><button id="play">Play</button><button id="next">Next</button><button id="shuffle">Shuffle</button></div>
+<div class="player keys"><button id="shuffle" aria-label="Shuffle" title="Shuffle"><svg viewBox="0 0 24 24"><path d="M17 3l5 4-5 4V8h-2.2l-8 10H2v-2h3.8l8-10H17V3ZM2 6h4.8l2.6 3.2-1.3 1.6L5.800 8H2V6Zm10.300 8.400 1.300-1.600L14.800 16H17v-3l5 4-5 4v-3h-3.200l-1.500-3.600Z"/></svg></button><button id="prev" aria-label="Back" title="Back"><svg viewBox="0 0 24 24"><path d="M5 5h2.500v14H5zM20 5v14L9 12z"/></svg></button><button id="play" aria-label="Play"><svg class="a" viewBox="0 0 24 24"><path d="M7 4v16l14-8z"/></svg><svg class="b" viewBox="0 0 24 24"><path d="M6 4h4.500v16H6zM13.500 4H18v16h-4.500z"/></svg></button><button id="next" aria-label="Next" title="Next"><svg viewBox="0 0 24 24"><path d="M16.500 5H19v14h-2.500zM4 5v14l11-7z"/></svg></button></div>
 <p class="player" id="status" role="status"></p></section>
 <div class="links"><div class="go" id="go"></div></div>
 <style>
-.rack{padding:24px 16px 28px;background:var(--sky)}
+.rack{padding:26px 14px 28px;border-top:1px solid var(--line);background:linear-gradient(#0a3040,var(--deep) 420px)}
 .head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px}
-.head h2{font-size:22px;color:#fff}
-#any{min-height:44px;padding:8px 18px;border:0;border-radius:12px;background:var(--red);color:#fff}
-#any[hidden]{display:none}
-.rack ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:10px;list-style:none;margin:0;padding:0}
-.rack ul button{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;width:100%;min-height:68px;padding:8px 12px;border-radius:8px;text-align:left}
-.rack ul button{border:0;background:var(--cream);color:var(--dark)}
-.rack ul button[aria-pressed=true]{background:var(--sun);box-shadow:0 0 0 4px var(--dark)}
-.rack ul b{font:400 20px Bungee,Impact,sans-serif;color:var(--deep)}
-.rack ul small{display:block;font-size:15px;font-weight:500}
-#find{width:100%;min-height:48px;padding:10px 14px;border:0;border-radius:12px;background:#fff;color:var(--dark);font:500 17px Barlow,system-ui,sans-serif}
-#find::placeholder{color:#6b5558}
-.rack h3{margin:22px 0 10px;font:700 20px/1.2 Barlow,system-ui,sans-serif;color:#fff}
-.rack [hidden]{display:none}
-.disc{scroll-margin-top:12px}
-.live #any{display:none}
-.share{display:none;margin:22px auto 0;min-height:46px;padding:8px 20px;border:0;border-radius:12px;background:var(--red);color:#fff}.live .share{display:block}
+.head h2{font-size:25px}
+#any,.share{min-height:46px;padding:9px 20px;border:1px solid var(--gold);border-radius:99px;background:none;color:var(--gold)}
+.live #any,.share{display:none}.live .share{display:block;margin:24px auto 0}
+#find{width:100%;min-height:50px;padding:10px 20px;border:1px solid #ffffff38;border-radius:99px;background:#03141d;color:var(--ink);font:500 17px Figtree,system-ui,sans-serif}
+#find::placeholder{color:var(--soft)}
+.rack h3{margin:24px 0 10px;font:700 19px/1.2 Figtree,system-ui,sans-serif}
+.rack ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:8px;list-style:none;margin:0;padding:0}
+.rack ul button{display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px;align-items:center;width:100%;height:100%;min-height:66px;padding:9px 14px;border:1px solid var(--line);border-radius:16px;text-align:left;background:var(--glass);color:var(--ink);transition:background .2s}
+.rack ul button:hover{background:#124659}
+.rack ul b{font:700 17px Syne,sans-serif;color:var(--gold)}
+.rack ul small{display:block;margin-top:2px;font-size:15px;font-weight:500;color:var(--soft)}
+.rack ul button[aria-pressed=true]{background:linear-gradient(100deg,var(--gold),var(--coral));border-color:transparent;color:#2b0e04}
+.rack ul button[aria-pressed=true] :is(b,small){color:#2b0e04}
 </style>
 <section class="rack"><div class="head"><h2>Pick a song</h2><button id="any" hidden>Surprise me</button></div><input id="find" type="search" placeholder="Search song or artist" aria-label="Search song or artist"><h3>Your songs</h3><ul id="list"></ul><h3>More like these</h3><ul id="more"></ul><p id="none" hidden>No song or artist matches that.</p><button class="share" id="share">Share with your friends</button></section>
-</div></main>
+</div></div></main>
 <script>{
 // Add a song: {title, artist, yt} where yt is the YouTube video id. Without yt, the button opens a YouTube search and autoplay leaves the song out. pick:1 puts it under More like these.
 const songs=[
@@ -156,14 +152,45 @@ const show=i=>{
   document.querySelectorAll('.rack ul button').forEach((b,n)=>b.setAttribute('aria-pressed',n===i));
 };
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// The school of fish that circles the cross. It speeds up while a song plays (sea.on) and darts when one is picked (sea.boost).
+const sea={on:false,boost:0};
+{
+  const cv=$('sea'),x=cv.getContext('2d'),R=Math.random,tones=['#ffcf6b','#ffe3a6','#ff9a6b','#f3f8f6','#8fd6d8'];
+  const fish=Array.from({length:84},(_,i)=>{const z=R();return{a:R()*6.283,k:.5+(i%4)*.155+(R()-.5)*.13,z,n:8+z*11,v:.75+R()*.4,w:R()*6.283,c:tones[Math.floor(R()*R()*5)]}}).sort((p,q)=>p.z-q.z);
+  const motes=Array.from({length:36},()=>({x:R(),y:R(),r:.6+R()*1.5}));
+  let W=0,H=0,last=0,speed=.16,seen=true,raf=0;
+  const draw=t=>{
+    const dt=Math.min(.05,(t-last)/1000||0);last=t;
+    speed+=((sea.on?.36:.16)+sea.boost*1.3-speed)*Math.min(1,dt*4);sea.boost*=Math.exp(-dt*1.6);
+    x.clearRect(0,0,W,H);
+    const cx=W/2,cy=H*.62,ry=H*.35,rx=Math.min(W*.46,ry*1.75);
+    x.fillStyle='#dff6f5';
+    for(const m of motes){m.y=(m.y-dt*.018+1)%1;x.globalAlpha=.28;x.beginPath();x.arc(m.x*W,m.y*H,m.r,0,7);x.fill()}
+    for(const f of fish){
+      f.a+=dt*speed*f.v/f.k;f.w+=dt*(5+speed*14);
+      const k=f.k+Math.sin(f.a*3+f.z*9)*.022,c=Math.cos(f.a),q=Math.sin(f.a),l=f.n,g=Math.sin(f.w)*l*.16;
+      x.save();x.translate(cx+c*rx*k,cy+q*ry*k);x.rotate(Math.atan2(c*ry,-q*rx));
+      x.globalAlpha=.35+f.z*.65;x.fillStyle=f.c;x.beginPath();
+      x.moveTo(l,0);x.quadraticCurveTo(l*.25,-l*.42,-l*.62,g*.5);x.lineTo(-l*1.12,g-l*.3);x.quadraticCurveTo(-l*.86,g*.9,-l*1.12,g+l*.3);x.lineTo(-l*.62,g*.5);x.quadraticCurveTo(l*.25,l*.42,l,0);x.fill();
+      x.restore();
+    }
+    x.globalAlpha=1;
+  };
+  const loop=t=>{draw(t);raf=requestAnimationFrame(loop)};
+  const run=()=>{cancelAnimationFrame(raf);if(!still&&seen&&!document.hidden)raf=requestAnimationFrame(loop)};
+  const size=new ResizeObserver(()=>{const d=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);draw(last)});size.observe(cv);
+  const view=new IntersectionObserver(e=>{seen=e[0].isIntersecting;run()});view.observe(cv);
+  document.addEventListener('visibilitychange',run);
+}
 const pick=i=>{
+  sea.boost=1;
   if(live&&songs[i].yt){
     show(i);
     if(ready){$('status').textContent=wait;player.loadVideoById(songs[i].yt)}
     if(getComputedStyle($('now')).position!=='sticky')$('now').scrollIntoView({block:'start',behavior:still?'auto':'smooth'});
     return;
   }
-  show(i);const d=$('disc');d.classList.remove('spin');d.getBoundingClientRect();d.classList.add('spin');d.scrollIntoView({block:'start',behavior:still?'auto':'smooth'});
+  show(i);$('hero').scrollIntoView({block:'start',behavior:still?'auto':'smooth'});
 };
 const wait='Starting… YouTube may show an ad first.';
 // YouTube may switch captions on from the viewer's own settings, and they would cover the lyrics.
@@ -212,7 +239,7 @@ window.onYouTubeIframeAPIReady=()=>{
       onStateChange:e=>{
         const on=e.data===YT.PlayerState.PLAYING;
         if(on){captionsOff();fails=0;$('status').textContent=''}
-        if(on||e.data===YT.PlayerState.PAUSED||e.data===YT.PlayerState.ENDED){$('play').textContent=on?'Pause':'Play';$('disc').classList.toggle('on',on)}
+        if(on||e.data===YT.PlayerState.PAUSED||e.data===YT.PlayerState.ENDED){$('play').classList.toggle('on',on);$('play').setAttribute('aria-label',on?'Pause':'Play');sea.on=on}
         if(e.data===YT.PlayerState.ENDED)step(1);
       },
       onError:()=>{

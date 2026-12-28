@@ -61,6 +61,7 @@ OPEN THE PAGE
 - **📝 Lyric videos first:** 54 of the 60 songs use a lyric video.
 - **🎧 Other apps:** buttons to open the song in YouTube, or find it on Spotify or Apple Music.
 - **🔎 Search:** find a song by title or artist.
+- **🐟 Deep water design:** a school of glowing fish circles an upright gold cross, and swims faster while a song plays.
 - **🎵 Two lists:** "Your songs" and "More like these".
 - **📱 Made for phones:** large buttons, and on tall screens the video stays in view while you browse.
 - **🔗 Share with your friends:** one tap to share or copy the link.
@@ -181,6 +182,7 @@ The code lives in `index.html`: HTML, CSS and plain JavaScript.
 | `step(n)` | Moves forward or back in `order`, wrapping around both ends |
 | `onStateChange` | Calls `step(1)` when a video ends |
 | `onError` | Skips a broken video, and stops after every song has failed |
+| `sea` | The fish: `sea.on` while playing, `sea.boost` when a song is picked |
 | `filter()` | Hides the songs that don't match the search |
 
 **The key idea:** Shuffle rearranges `order`, not `songs`, so the list on screen stays put while the play order changes.
@@ -220,6 +222,11 @@ Songs and videos belong to their artists, composers and publishers. This page on
 ---
 
 ## 🏷️ Version History
+
+### v4.0.0 — Deep water
+
+- New modern look: deep sea colours, a glowing arch and round player buttons.
+- The spinning record is now a school of fish around a cross that always stays upright.
 
 ### v3.0.1 — Clear lyrics
 
