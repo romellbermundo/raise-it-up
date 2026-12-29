@@ -98,6 +98,8 @@ const songs=[
   {title:"This Is Jesus",artist:"Jordan Smith",yt:"PkmY3TmY1QU",alt:"Mnx-Uovcv1g"},
   {title:"You Get the Glory",artist:"JJ Hairston feat. Timothy Reddick",yt:"sR37tz3Tu9c",alt:"i4GW-fhBKe4"},
   {title:"Old Church Choir",artist:"Zach Williams",yt:"uPuEffl0teM",alt:"-cRh8NqmXoE"},
+  {title:"Jesus, Take the Wheel",artist:"Carrie Underwood",yt:"55yTK0VAMG0",alt:"k_OpRlUZQoI"},
+  {title:"Use This Gospel (Remix)",artist:"DJ Khaled feat. Kanye West, Eminem",yt:"oF3Pa_JVJlA",alt:"LSppC34H1dU"},
   {title:"Gratitude",artist:"Brandon Lake",yt:"dQdfs5S6jyA",alt:"UoHrBNTfzIs",pick:1},
   {title:"Hard Fought Hallelujah",artist:"Brandon Lake",yt:"bVzNF8k48LE",alt:"KcIMnHf3HyM",pick:1},
   {title:"Count 'Em",artist:"Brandon Lake",yt:"94P5kLk2AZw",alt:"BzQ4Hkq0tG8",pick:1},
@@ -139,7 +141,7 @@ const songs=[
   {title:"The River",artist:"Jordan Feliz",yt:"OoLA2cFhEyU",alt:"maT4phfTXR4",pick:1},
   {title:"Your Way's Better",artist:"Forrest Frank",yt:"T1LRsp8qBY0",pick:1}
 ];
-const $=i=>document.getElementById(i),code=i=>'ABCDEFGHJK'[Math.floor(i/6)]+(i%6+1);
+const $=i=>document.getElementById(i),code=i=>'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.floor(i/6)]+(i%6+1);
 // On the website the songs play in the page, one after another. Where YouTube's player can't load, such as inside Claude or from a saved file, the button opens the website at the chosen song.
 const site='https://romellbermundo.github.io/raise-it-up/';
 let cur=0,live=false,player,ready=false,fails=0,tried=-1,order=songs.map((_,i)=>i).filter(i=>songs[i].yt);
