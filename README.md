@@ -95,7 +95,7 @@ OPEN THE PAGE
 | D1 | You Get the Glory | JJ Hairston feat. Timothy Reddick |
 | D2 | Old Church Choir | Zach Williams |
 | D3 | Jesus, Take the Wheel | Carrie Underwood |
-| D4 | Use This Gospel (Remix) | DJ Khaled feat. Kanye West, Eminem |
+| D4 | Heal My Faith | Kid Rock feat. Eminem |
 
 ### More like these
 
@@ -224,6 +224,11 @@ Songs and videos belong to their artists, composers and publishers. This page on
 ---
 
 ## 🏷️ Version History
+
+### v4.4.1 — Calmer water
+
+- Swapped Use This Gospel (Remix) for Heal My Faith by Kid Rock feat. Eminem.
+- The fish swim at half speed.
 
 ### v4.4.0 — Two more songs
 
