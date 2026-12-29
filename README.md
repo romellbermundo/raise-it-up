@@ -95,7 +95,7 @@ OPEN THE PAGE
 | D1 | You Get the Glory | JJ Hairston feat. Timothy Reddick |
 | D2 | Old Church Choir | Zach Williams |
 | D3 | Jesus, Take the Wheel | Carrie Underwood |
-| D4 | Heal My Faith | Kid Rock feat. Eminem |
+| D4 | Purpose | Justin Bieber |
 
 ### More like these
 
@@ -227,7 +227,7 @@ Songs and videos belong to their artists, composers and publishers. This page on
 
 ### v4.5.2 — Back in the groove
 
-- Took out Purpose, which was too slow for the mix.
+- Took out Heal My Faith. Purpose stays.
 
 ### v4.5.1 — Purpose
 
