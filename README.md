@@ -30,7 +30,7 @@
 
 ## 📖 About
 
-**Christian Jukebox** is a small web page with 62 songs: 22 of Romell's own picks and 40 more in the same style. Press Play once and the songs keep going. Most play as lyric videos, so the music starts without a long intro.
+**Christian Jukebox** is a small web page with 64 songs: 24 of Romell's own picks and 40 more in the same style. Press Play once and the songs keep going. Most play as lyric videos, so the music starts without a long intro.
 
 ---
 
@@ -57,9 +57,9 @@ OPEN THE PAGE
 - **⏭ Back and Next:** move through the list.
 - **🔀 Shuffle:** mix the order and start fresh.
 - **👆 Tap a title:** jump straight to any song.
-- **🔇 Almost no ads:** 60 of the 62 songs use a version that played without an ad when it was picked.
+- **🔇 Almost no ads:** 62 of the 64 songs use a version that played without an ad when it was picked.
 - **⚠ Backup videos:** if a video stops working, the jukebox tries a second version, then moves on.
-- **📝 Lyric videos first:** 60 of the 62 songs use a lyric video.
+- **📝 Lyric videos first:** 62 of the 64 songs use a lyric video.
 - **🔎 Search:** find a song by title or artist.
 - **🐟 Deep water design:** the "t" in the title is a gold cross, and a school of glowing fish circles the name. It swims faster while a song plays.
 - **🎵 Two lists:** "Your songs" and "More like these".
@@ -96,51 +96,53 @@ OPEN THE PAGE
 | D2 | Old Church Choir | Zach Williams |
 | D3 | Jesus, Take the Wheel | Carrie Underwood |
 | D4 | Heal My Faith | Kid Rock feat. Eminem |
+| D5 | Where You Go I Follow | Justin Bieber feat. Pink Sweat$, Chandler Moore, Judah Smith |
+| D6 | Holy | Justin Bieber feat. Chance the Rapper |
 
 ### More like these
 
 | Code | Song | Artist |
 |---|---|---|
-| D5 | Gratitude ♪ | Brandon Lake |
-| D6 | Hard Fought Hallelujah | Brandon Lake |
-| E1 | Count 'Em | Brandon Lake |
-| E2 | Rise Up (Lazarus) | CAIN |
-| E3 | The Commission | CAIN |
-| E4 | Miracles | Colton Dixon |
-| E5 | God, Turn It Around | Jon Reddick |
-| E6 | I Believe It (The Life of Jesus) | Jon Reddick |
-| F1 | Good Morning | Mandisa feat. TobyMac |
-| F2 | Bleed the Same | Mandisa feat. TobyMac, Kirk Franklin |
-| F3 | Battle Belongs | Phil Wickham |
-| F4 | House of the Lord | Phil Wickham |
-| F5 | This Is Our God | Phil Wickham |
-| F6 | Break Every Chain | Tasha Cobbs Leonard |
-| G1 | You Know My Name | Tasha Cobbs Leonard feat. Jimi Cravity |
-| G2 | Cry Out to Jesus | Third Day |
-| G3 | Call My Name | Third Day |
-| G4 | Chain Breaker | Zach Williams |
-| G5 | Fear Is a Liar | Zach Williams |
-| G6 | There Was Jesus | Zach Williams, Dolly Parton |
-| H1 | Less Like Me | Zach Williams |
-| H2 | Goodness of God | CeCe Winans |
-| H3 | That's My King | CeCe Winans |
-| H4 | Believe for It | CeCe Winans |
-| H5 | My Jesus | Anne Wilson |
-| H6 | Good God Almighty | Crowder |
-| J1 | Grave Robber | Crowder |
-| J2 | Joy in the Morning | Tauren Wells |
-| J3 | Hills and Valleys | Tauren Wells |
-| J4 | Help Is on the Way (Maybe Midnight) | TobyMac |
-| J5 | The Goodness | TobyMac, Blessing Offor |
-| J6 | Brighter Days | Blessing Offor |
-| K1 | Jireh | Elevation Worship, Maverick City Music |
-| K2 | Praise | Elevation Worship |
-| K3 | Won't He Do It | Koryn Hawthorne |
-| K4 | Love Theory | Kirk Franklin |
-| K5 | I Smile | Kirk Franklin |
-| K6 | Holy Water | We The Kingdom feat. Tasha Cobbs Leonard |
-| L1 | The River | Jordan Feliz |
-| L2 | Your Way's Better | Forrest Frank |
+| E1 | Gratitude ♪ | Brandon Lake |
+| E2 | Hard Fought Hallelujah | Brandon Lake |
+| E3 | Count 'Em | Brandon Lake |
+| E4 | Rise Up (Lazarus) | CAIN |
+| E5 | The Commission | CAIN |
+| E6 | Miracles | Colton Dixon |
+| F1 | God, Turn It Around | Jon Reddick |
+| F2 | I Believe It (The Life of Jesus) | Jon Reddick |
+| F3 | Good Morning | Mandisa feat. TobyMac |
+| F4 | Bleed the Same | Mandisa feat. TobyMac, Kirk Franklin |
+| F5 | Battle Belongs | Phil Wickham |
+| F6 | House of the Lord | Phil Wickham |
+| G1 | This Is Our God | Phil Wickham |
+| G2 | Break Every Chain | Tasha Cobbs Leonard |
+| G3 | You Know My Name | Tasha Cobbs Leonard feat. Jimi Cravity |
+| G4 | Cry Out to Jesus | Third Day |
+| G5 | Call My Name | Third Day |
+| G6 | Chain Breaker | Zach Williams |
+| H1 | Fear Is a Liar | Zach Williams |
+| H2 | There Was Jesus | Zach Williams, Dolly Parton |
+| H3 | Less Like Me | Zach Williams |
+| H4 | Goodness of God | CeCe Winans |
+| H5 | That's My King | CeCe Winans |
+| H6 | Believe for It | CeCe Winans |
+| J1 | My Jesus | Anne Wilson |
+| J2 | Good God Almighty | Crowder |
+| J3 | Grave Robber | Crowder |
+| J4 | Joy in the Morning | Tauren Wells |
+| J5 | Hills and Valleys | Tauren Wells |
+| J6 | Help Is on the Way (Maybe Midnight) | TobyMac |
+| K1 | The Goodness | TobyMac, Blessing Offor |
+| K2 | Brighter Days | Blessing Offor |
+| K3 | Jireh | Elevation Worship, Maverick City Music |
+| K4 | Praise | Elevation Worship |
+| K5 | Won't He Do It | Koryn Hawthorne |
+| K6 | Love Theory | Kirk Franklin |
+| L1 | I Smile | Kirk Franklin |
+| L2 | Holy Water | We The Kingdom feat. Tasha Cobbs Leonard |
+| L3 | The River | Jordan Feliz |
+| L4 | Your Way's Better | Forrest Frank |
 
 ♪ = not a lyric video. These use an official audio or performance video.
 
@@ -224,6 +226,10 @@ Songs and videos belong to their artists, composers and publishers. This page on
 ---
 
 ## 🏷️ Version History
+
+### v4.5.0 — Justin Bieber
+
+- Added Where You Go I Follow and Holy.
 
 ### v4.4.1 — Calmer water
 
