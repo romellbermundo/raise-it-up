@@ -57,8 +57,9 @@ OPEN THE PAGE
 - **⏭ Back and Next:** move through the list.
 - **🔀 Shuffle:** mix the order and start fresh.
 - **👆 Tap a title:** jump straight to any song.
-- **⚠ Skip on error:** a video that can't play in the page is passed over.
-- **📝 Lyric videos first:** 54 of the 60 songs use a lyric video.
+- **🔇 Almost no ads:** 58 of the 60 songs use a version that played without an ad when it was picked.
+- **⚠ Backup videos:** if a video stops working, the jukebox tries a second version, then moves on.
+- **📝 Lyric videos first:** 58 of the 60 songs use a lyric video.
 - **🔎 Search:** find a song by title or artist.
 - **🐟 Deep water design:** the "t" in the title is a gold cross, and a school of glowing fish circles the name. It swims faster while a song plays.
 - **🎵 Two lists:** "Your songs" and "More like these".
@@ -77,28 +78,28 @@ OPEN THE PAGE
 | A2 | I'm So Blessed | CAIN |
 | A3 | Yes He Can | CAIN |
 | A4 | Build a Boat | Colton Dixon |
-| A5 | For My Good ♪ | AFTR |
-| A6 | Gratitude ♪ | AFTR |
+| A5 | For My Good | AFTR |
+| A6 | Gratitude | AFTR |
 | B1 | Holding On (Praise God) | Jon Reddick |
-| B2 | No Fear | Jon Reddick, We The Kingdom |
+| B2 | No Fear | Jon Reddick |
 | B3 | Overcomer | Mandisa |
 | B4 | Stronger | Mandisa |
-| B5 | Perfect ♪ | AFTR |
-| B6 | God Is Good | Phil Wickham |
+| B5 | Perfect | AFTR |
+| B6 | God Is Good | Phil Wickham, CAIN |
 | C1 | What an Awesome God | Phil Wickham |
-| C2 | Holy One | Sophia Olisa |
+| C2 | Holy One ♪ | Sophia Olisa |
 | C3 | Fill Me Up | Tasha Cobbs Leonard |
 | C4 | Revelation | Third Day |
 | C5 | Soul on Fire | Third Day |
-| C6 | This Is Jesus ♪ | Jordan Smith |
-| D1 | You Get the Glory ♪ | JJ Hairston feat. Timothy Reddick |
+| C6 | This Is Jesus | Jordan Smith |
+| D1 | You Get the Glory | JJ Hairston feat. Timothy Reddick |
 | D2 | Old Church Choir | Zach Williams |
 
 ### More like these
 
 | Code | Song | Artist |
 |---|---|---|
-| D3 | Gratitude | Brandon Lake |
+| D3 | Gratitude ♪ | Brandon Lake |
 | D4 | Hard Fought Hallelujah | Brandon Lake |
 | D5 | Count 'Em | Brandon Lake |
 | D6 | Rise Up (Lazarus) | CAIN |
@@ -114,7 +115,7 @@ OPEN THE PAGE
 | F4 | Break Every Chain | Tasha Cobbs Leonard |
 | F5 | You Know My Name | Tasha Cobbs Leonard feat. Jimi Cravity |
 | F6 | Cry Out to Jesus | Third Day |
-| G1 | Call My Name ♪ | Third Day |
+| G1 | Call My Name | Third Day |
 | G2 | Chain Breaker | Zach Williams |
 | G3 | Fear Is a Liar | Zach Williams |
 | G4 | There Was Jesus | Zach Williams, Dolly Parton |
@@ -135,11 +136,11 @@ OPEN THE PAGE
 | K1 | Won't He Do It | Koryn Hawthorne |
 | K2 | Love Theory | Kirk Franklin |
 | K3 | I Smile | Kirk Franklin |
-| K4 | Holy Water | We The Kingdom |
+| K4 | Holy Water | We The Kingdom feat. Tasha Cobbs Leonard |
 | K5 | The River | Jordan Feliz |
 | K6 | Your Way's Better | Forrest Frank |
 
-♪ = not a lyric video. These use an official audio, a music video or another upload.
+♪ = not a lyric video. These use an official audio or performance video.
 
 ---
 
@@ -205,7 +206,7 @@ Add a line to `songs` in `index.html`:
 
 ## 🔒 Privacy and Limitations
 
-- The page itself asks for no sign-in and saves nothing. The embedded YouTube player follows YouTube's own privacy terms and may show ads. Fonts load from Google Fonts.
+- The page itself asks for no sign-in and saves nothing. The embedded YouTube player follows YouTube's own privacy terms and decides when ads appear, so that can change at any time. Fonts load from Google Fonts.
 - An internet connection is required to play songs.
 - Videos can be removed or blocked by their owners or by region.
 - Phones may pause playback when the screen locks or you switch apps.
@@ -221,6 +222,10 @@ Songs and videos belong to their artists, composers and publishers. This page on
 ---
 
 ## 🏷️ Version History
+
+### v4.3.0 — Fewer ads
+
+- Swapped 58 songs to versions that play without an ad, and kept backups where possible.
 
 ### v4.2.0 — Stay in the jukebox
 

@@ -76,73 +76,73 @@ h1{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);white-space
 <section class="rack"><div class="head"><h2>Pick a song</h2><button id="any" hidden>Surprise me</button></div><input id="find" type="search" placeholder="Search song or artist" aria-label="Search song or artist"><h3>Your songs</h3><ul id="list"></ul><h3>More like these</h3><ul id="more"></ul><p id="none" hidden>No song or artist matches that.</p><button class="share" id="share">Share with your friends</button></section>
 </div></div></main>
 <script>{
-// Add a song: {title, artist, yt} where yt is the YouTube video id. pick:1 puts it under More like these.
+// Add a song: {title, artist, yt} where yt is the YouTube video id. yt is a version that YouTube showed no ads on when it was picked, and alt is a backup used if that one stops working. pick:1 puts it under More like these.
 const songs=[
-  {title:"That's Who I Praise",artist:"Brandon Lake",yt:"cyHOjTqXThE"},
-  {title:"I'm So Blessed",artist:"CAIN",yt:"pixiPiwW5aw"},
-  {title:"Yes He Can",artist:"CAIN",yt:"0Hl3-GjR70w"},
-  {title:"Build a Boat",artist:"Colton Dixon",yt:"jjaKKAsQc34"},
-  {title:"For My Good",artist:"AFTR",yt:"QbOwdhmcN_A"},
-  {title:"Gratitude",artist:"AFTR",yt:"zFBGztX9RZs"},
-  {title:"Holding On (Praise God)",artist:"Jon Reddick",yt:"xM0XyL9wRgc"},
-  {title:"No Fear",artist:"Jon Reddick, We The Kingdom",yt:"O9ajtA9psIQ"},
-  {title:"Overcomer",artist:"Mandisa",yt:"z29olPjFbqg"},
-  {title:"Stronger",artist:"Mandisa",yt:"emgv-VRtMEU"},
-  {title:"Perfect",artist:"AFTR",yt:"pcUdAY6Tnzg"},
-  {title:"God Is Good",artist:"Phil Wickham",yt:"1Jc4DBbavrU"},
-  {title:"What an Awesome God",artist:"Phil Wickham",yt:"vFOe4c08dHc"},
-  {title:"Holy One",artist:"Sophia Olisa",yt:"B1DSfTySSxw"},
-  {title:"Fill Me Up",artist:"Tasha Cobbs Leonard",yt:"ZvMxR32zoC8"},
-  {title:"Revelation",artist:"Third Day",yt:"IOfoXDymFZA"},
-  {title:"Soul on Fire",artist:"Third Day",yt:"i7lv9oMjv_0"},
-  {title:"This Is Jesus",artist:"Jordan Smith",yt:"Mnx-Uovcv1g"},
-  {title:"You Get the Glory",artist:"JJ Hairston feat. Timothy Reddick",yt:"i4GW-fhBKe4"},
-  {title:"Old Church Choir",artist:"Zach Williams",yt:"-cRh8NqmXoE"},
-  {title:"Gratitude",artist:"Brandon Lake",yt:"UoHrBNTfzIs",pick:1},
-  {title:"Hard Fought Hallelujah",artist:"Brandon Lake",yt:"KcIMnHf3HyM",pick:1},
-  {title:"Count 'Em",artist:"Brandon Lake",yt:"BzQ4Hkq0tG8",pick:1},
-  {title:"Rise Up (Lazarus)",artist:"CAIN",yt:"pw8IgPHRBr4",pick:1},
-  {title:"The Commission",artist:"CAIN",yt:"XkJniP87XdQ",pick:1},
-  {title:"Miracles",artist:"Colton Dixon",yt:"OcOS9j-NXRQ",pick:1},
-  {title:"God, Turn It Around",artist:"Jon Reddick",yt:"-Gv8VDqc-os",pick:1},
-  {title:"I Believe It (The Life of Jesus)",artist:"Jon Reddick",yt:"0-z1OK54Ae0",pick:1},
-  {title:"Good Morning",artist:"Mandisa feat. TobyMac",yt:"AnmWwudeqfM",pick:1},
-  {title:"Bleed the Same",artist:"Mandisa feat. TobyMac, Kirk Franklin",yt:"UEzCQBwQkdA",pick:1},
-  {title:"Battle Belongs",artist:"Phil Wickham",yt:"johgSkNj3-A",pick:1},
-  {title:"House of the Lord",artist:"Phil Wickham",yt:"IqfV0zeEvT8",pick:1},
-  {title:"This Is Our God",artist:"Phil Wickham",yt:"lC_eI8B1qGI",pick:1},
-  {title:"Break Every Chain",artist:"Tasha Cobbs Leonard",yt:"-pD2zIuiC2g",pick:1},
-  {title:"You Know My Name",artist:"Tasha Cobbs Leonard feat. Jimi Cravity",yt:"FuU-X_iOqZE",pick:1},
-  {title:"Cry Out to Jesus",artist:"Third Day",yt:"VeGNgBwPTMA",pick:1},
-  {title:"Call My Name",artist:"Third Day",yt:"wp5PZuuB3Pg",pick:1},
-  {title:"Chain Breaker",artist:"Zach Williams",yt:"JGYjKR69M6U",pick:1},
-  {title:"Fear Is a Liar",artist:"Zach Williams",yt:"sQTnREEtuNk",pick:1},
-  {title:"There Was Jesus",artist:"Zach Williams, Dolly Parton",yt:"3CNqhpRycfY",pick:1},
-  {title:"Less Like Me",artist:"Zach Williams",yt:"hawc0emHq8c",pick:1},
+  {title:"That's Who I Praise",artist:"Brandon Lake",yt:"TGEShab0c7w",alt:"cyHOjTqXThE"},
+  {title:"I'm So Blessed",artist:"CAIN",yt:"BZKxk7wN-F0",alt:"pixiPiwW5aw"},
+  {title:"Yes He Can",artist:"CAIN",yt:"1i1jxIwik4Q",alt:"0Hl3-GjR70w"},
+  {title:"Build a Boat",artist:"Colton Dixon",yt:"ZyWLjfriGro",alt:"jjaKKAsQc34"},
+  {title:"For My Good",artist:"AFTR",yt:"AFMAYNWCjNk",alt:"QbOwdhmcN_A"},
+  {title:"Gratitude",artist:"AFTR",yt:"OCWKQU4DEqo",alt:"zFBGztX9RZs"},
+  {title:"Holding On (Praise God)",artist:"Jon Reddick",yt:"FnsJUCgQkBQ",alt:"xM0XyL9wRgc"},
+  {title:"No Fear",artist:"Jon Reddick",yt:"Sf-6TOEdm10",alt:"O9ajtA9psIQ"},
+  {title:"Overcomer",artist:"Mandisa",yt:"d2tPu5FeSC0",alt:"z29olPjFbqg"},
+  {title:"Stronger",artist:"Mandisa",yt:"tN_UIUxtTXQ",alt:"emgv-VRtMEU"},
+  {title:"Perfect",artist:"AFTR",yt:"2CKBkPyea4Q",alt:"pcUdAY6Tnzg"},
+  {title:"God Is Good",artist:"Phil Wickham, CAIN",yt:"IvdIrvA1fNM",alt:"1Jc4DBbavrU"},
+  {title:"What an Awesome God",artist:"Phil Wickham",yt:"3xDa3a4sAv0",alt:"vFOe4c08dHc"},
+  {title:"Holy One",artist:"Sophia Olisa",yt:"mHB3kT0OkHM",alt:"B1DSfTySSxw"},
+  {title:"Fill Me Up",artist:"Tasha Cobbs Leonard",yt:"K96lNfk98hs",alt:"ZvMxR32zoC8"},
+  {title:"Revelation",artist:"Third Day",yt:"6Qmh_jM-u0o",alt:"IOfoXDymFZA"},
+  {title:"Soul on Fire",artist:"Third Day",yt:"rt8cDherVVc",alt:"i7lv9oMjv_0"},
+  {title:"This Is Jesus",artist:"Jordan Smith",yt:"PkmY3TmY1QU",alt:"Mnx-Uovcv1g"},
+  {title:"You Get the Glory",artist:"JJ Hairston feat. Timothy Reddick",yt:"sR37tz3Tu9c",alt:"i4GW-fhBKe4"},
+  {title:"Old Church Choir",artist:"Zach Williams",yt:"uPuEffl0teM",alt:"-cRh8NqmXoE"},
+  {title:"Gratitude",artist:"Brandon Lake",yt:"dQdfs5S6jyA",alt:"UoHrBNTfzIs",pick:1},
+  {title:"Hard Fought Hallelujah",artist:"Brandon Lake",yt:"bVzNF8k48LE",alt:"KcIMnHf3HyM",pick:1},
+  {title:"Count 'Em",artist:"Brandon Lake",yt:"94P5kLk2AZw",alt:"BzQ4Hkq0tG8",pick:1},
+  {title:"Rise Up (Lazarus)",artist:"CAIN",yt:"PXyFMwhHNWU",alt:"pw8IgPHRBr4",pick:1},
+  {title:"The Commission",artist:"CAIN",yt:"8c812WX6CBc",alt:"XkJniP87XdQ",pick:1},
+  {title:"Miracles",artist:"Colton Dixon",yt:"S6_nLkbFlL8",alt:"OcOS9j-NXRQ",pick:1},
+  {title:"God, Turn It Around",artist:"Jon Reddick",yt:"alcZhgrpEnY",alt:"-Gv8VDqc-os",pick:1},
+  {title:"I Believe It (The Life of Jesus)",artist:"Jon Reddick",yt:"HmLX80r4Mto",alt:"0-z1OK54Ae0",pick:1},
+  {title:"Good Morning",artist:"Mandisa feat. TobyMac",yt:"EYYpyc5gBdg",alt:"AnmWwudeqfM",pick:1},
+  {title:"Bleed the Same",artist:"Mandisa feat. TobyMac, Kirk Franklin",yt:"1PtvUQektAA",alt:"UEzCQBwQkdA",pick:1},
+  {title:"Battle Belongs",artist:"Phil Wickham",yt:"6ujdLa2cEZQ",alt:"johgSkNj3-A",pick:1},
+  {title:"House of the Lord",artist:"Phil Wickham",yt:"HLAYwGs7mbY",alt:"IqfV0zeEvT8",pick:1},
+  {title:"This Is Our God",artist:"Phil Wickham",yt:"2TuxoLZ-rfo",alt:"lC_eI8B1qGI",pick:1},
+  {title:"Break Every Chain",artist:"Tasha Cobbs Leonard",yt:"7oyViRW-yd8",alt:"-pD2zIuiC2g",pick:1},
+  {title:"You Know My Name",artist:"Tasha Cobbs Leonard feat. Jimi Cravity",yt:"pRc8ssUi0NI",alt:"FuU-X_iOqZE",pick:1},
+  {title:"Cry Out to Jesus",artist:"Third Day",yt:"1EvQ-d25Ocw",alt:"VeGNgBwPTMA",pick:1},
+  {title:"Call My Name",artist:"Third Day",yt:"AVg4-0viCIE",alt:"wp5PZuuB3Pg",pick:1},
+  {title:"Chain Breaker",artist:"Zach Williams",yt:"-gLFxZ2ILZU",alt:"JGYjKR69M6U",pick:1},
+  {title:"Fear Is a Liar",artist:"Zach Williams",yt:"v-CpkaB9K0Y",alt:"sQTnREEtuNk",pick:1},
+  {title:"There Was Jesus",artist:"Zach Williams, Dolly Parton",yt:"luBu151iguE",alt:"3CNqhpRycfY",pick:1},
+  {title:"Less Like Me",artist:"Zach Williams",yt:"ZRc-P_CF69E",alt:"hawc0emHq8c",pick:1},
   {title:"Goodness of God",artist:"CeCe Winans",yt:"9LSN-cAdtTM",pick:1},
-  {title:"That's My King",artist:"CeCe Winans",yt:"cM5qFXQ0p1o",pick:1},
-  {title:"Believe for It",artist:"CeCe Winans",yt:"n4ggKHAK_xk",pick:1},
-  {title:"My Jesus",artist:"Anne Wilson",yt:"cWLm6z42Gk8",pick:1},
-  {title:"Good God Almighty",artist:"Crowder",yt:"xCpVJ4hUO6s",pick:1},
-  {title:"Grave Robber",artist:"Crowder",yt:"xCi0UGiD7X4",pick:1},
-  {title:"Joy in the Morning",artist:"Tauren Wells",yt:"-0NLneSBJg4",pick:1},
-  {title:"Hills and Valleys",artist:"Tauren Wells",yt:"8iDuZv_5MQk",pick:1},
-  {title:"Help Is on the Way (Maybe Midnight)",artist:"TobyMac",yt:"-z6MmV8xuq0",pick:1},
-  {title:"The Goodness",artist:"TobyMac, Blessing Offor",yt:"eg0DRwzgvnU",pick:1},
-  {title:"Brighter Days",artist:"Blessing Offor",yt:"mvc_cLfQL_M",pick:1},
-  {title:"Jireh",artist:"Elevation Worship, Maverick City Music",yt:"w_gCSJI6DKM",pick:1},
-  {title:"Praise",artist:"Elevation Worship",yt:"raFnjGVkHe8",pick:1},
-  {title:"Won't He Do It",artist:"Koryn Hawthorne",yt:"Y3UPWUHi-Lo",pick:1},
-  {title:"Love Theory",artist:"Kirk Franklin",yt:"wri2BYGFuw4",pick:1},
-  {title:"I Smile",artist:"Kirk Franklin",yt:"HLyokFc_e8c",pick:1},
-  {title:"Holy Water",artist:"We The Kingdom",yt:"l0xhhG1Hyos",pick:1},
-  {title:"The River",artist:"Jordan Feliz",yt:"maT4phfTXR4",pick:1},
+  {title:"That's My King",artist:"CeCe Winans",yt:"R-BrBJERbh4",alt:"cM5qFXQ0p1o",pick:1},
+  {title:"Believe for It",artist:"CeCe Winans",yt:"GDWubS3Mqp8",alt:"n4ggKHAK_xk",pick:1},
+  {title:"My Jesus",artist:"Anne Wilson",yt:"0eJuL7JBCuk",alt:"cWLm6z42Gk8",pick:1},
+  {title:"Good God Almighty",artist:"Crowder",yt:"E0e4ArFJYIo",alt:"xCpVJ4hUO6s",pick:1},
+  {title:"Grave Robber",artist:"Crowder",yt:"LhWiBwADI7g",alt:"xCi0UGiD7X4",pick:1},
+  {title:"Joy in the Morning",artist:"Tauren Wells",yt:"hR0kW6RUqQ0",alt:"-0NLneSBJg4",pick:1},
+  {title:"Hills and Valleys",artist:"Tauren Wells",yt:"QqIkrrmkIyA",alt:"8iDuZv_5MQk",pick:1},
+  {title:"Help Is on the Way (Maybe Midnight)",artist:"TobyMac",yt:"aS7RSoXi4QI",alt:"-z6MmV8xuq0",pick:1},
+  {title:"The Goodness",artist:"TobyMac, Blessing Offor",yt:"_B8gKS1yLQ8",alt:"eg0DRwzgvnU",pick:1},
+  {title:"Brighter Days",artist:"Blessing Offor",yt:"ZSD9cRgSXhE",alt:"mvc_cLfQL_M",pick:1},
+  {title:"Jireh",artist:"Elevation Worship, Maverick City Music",yt:"VjMle273Ed0",alt:"w_gCSJI6DKM",pick:1},
+  {title:"Praise",artist:"Elevation Worship",yt:"0qzhmmi4lrw",alt:"raFnjGVkHe8",pick:1},
+  {title:"Won't He Do It",artist:"Koryn Hawthorne",yt:"0AQONOJlQuQ",alt:"Y3UPWUHi-Lo",pick:1},
+  {title:"Love Theory",artist:"Kirk Franklin",yt:"A9TeL0sNTm4",alt:"wri2BYGFuw4",pick:1},
+  {title:"I Smile",artist:"Kirk Franklin",yt:"kp-IdQJdOJQ",alt:"HLyokFc_e8c",pick:1},
+  {title:"Holy Water",artist:"We The Kingdom feat. Tasha Cobbs Leonard",yt:"N3HMtvDzXWk",alt:"l0xhhG1Hyos",pick:1},
+  {title:"The River",artist:"Jordan Feliz",yt:"OoLA2cFhEyU",alt:"maT4phfTXR4",pick:1},
   {title:"Your Way's Better",artist:"Forrest Frank",yt:"T1LRsp8qBY0",pick:1}
 ];
 const $=i=>document.getElementById(i),code=i=>'ABCDEFGHJK'[Math.floor(i/6)]+(i%6+1);
 // On the website the songs play in the page, one after another. Where YouTube's player can't load, such as inside Claude or from a saved file, the button opens the website at the chosen song.
 const site='https://romellbermundo.github.io/raise-it-up/';
-let cur=0,live=false,player,ready=false,fails=0,order=songs.map((_,i)=>i).filter(i=>songs[i].yt);
+let cur=0,live=false,player,ready=false,fails=0,tried=-1,order=songs.map((_,i)=>i).filter(i=>songs[i].yt);
 const show=i=>{
   cur=i;const s=songs[i];
   $('title').textContent=s.title;$('artist').textContent=s.artist;
@@ -181,7 +181,7 @@ const sea={on:false,boost:0};
   document.addEventListener('visibilitychange',run);
 }
 const pick=i=>{
-  sea.boost=1;
+  sea.boost=1;tried=-1;
   if(live&&songs[i].yt){
     show(i);
     if(ready){$('status').textContent=wait;player.loadVideoById(songs[i].yt)}
@@ -190,7 +190,7 @@ const pick=i=>{
   }
   show(i);$('hero').scrollIntoView({block:'start',behavior:still?'auto':'smooth'});
 };
-const wait='Starting… YouTube may show an ad first.';
+const wait='Starting…';
 // YouTube may switch captions on from the viewer's own settings, and they would cover the lyrics.
 const captionsOff=()=>{try{player.unloadModule('captions');player.unloadModule('cc')}catch(e){}};
 const step=n=>{const p=order.indexOf(cur);pick(order[(p+n+order.length)%order.length])};
@@ -207,7 +207,7 @@ const filter=()=>{
 $('find').oninput=filter;
 $('any').hidden=songs.length<2;
 $('any').onclick=()=>pick((cur+1+Math.floor(Math.random()*(songs.length-1)))%songs.length);
-const asked=songs.findIndex(s=>'#'+s.yt===location.hash);
+const asked=songs.findIndex(s=>'#'+s.yt===location.hash||'#'+s.alt===location.hash);
 const boot=d=>{show(songs[d?.cur]?d.cur:asked>=0?asked:songs.findIndex(s=>s.title.startsWith('Holding On')));$('find').value=d?.q||'';filter()};
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({cur,q:$('find').value}));
@@ -242,6 +242,8 @@ window.onYouTubeIframeAPIReady=()=>{
         if(e.data===YT.PlayerState.ENDED)step(1);
       },
       onError:()=>{
+        const alt=songs[cur].alt;
+        if(alt&&tried!==cur){tried=cur;player.loadVideoById(alt);return}
         if(++fails<order.length){const t=songs[cur].title;step(1);$('status').textContent='Skipped “'+t+'”, it can’t play here.'}
         else $('status').textContent='The videos can’t play right now. Try again in a little while.';
       }
