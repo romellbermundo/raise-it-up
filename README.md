@@ -24,6 +24,7 @@
 - [Make It Yours](#-make-it-yours)
 - [Privacy and Limitations](#-privacy-and-limitations)
 - [Credits](#-credits)
+- [Checkpoints](#-checkpoints)
 - [Version History](#-version-history)
 
 ---
@@ -220,6 +221,30 @@ Add a line to `songs` in `index.html`:
 Songs and videos belong to their artists, composers and publishers. This page only plays them through YouTube.
 
 **Project:** Romell Bermundo, built with help from Claude.
+
+---
+
+## 🚩 Checkpoints
+
+Every version is saved as its own commit. Open a link to see all the files as they were at that point.
+
+| Version | Date | What changed | Files |
+|---|---|---|---|
+| v4.5.2 | Dec 29, 2026 | Purpose stays, Heal My Faith removed | [`a4d7265`](https://github.com/romellbermundo/raise-it-up/tree/a4d72655dcba3b802c3e41787fcd67939d847130) |
+| v4.5.1 | Dec 29, 2026 | Purpose replaces the two Justin Bieber songs | [`0b51648`](https://github.com/romellbermundo/raise-it-up/tree/0b51648a266fab1ba381582a97f33f5260aa4ba9) |
+| v4.5.0 | Dec 29, 2026 | Two Justin Bieber songs added | [`7093fd6`](https://github.com/romellbermundo/raise-it-up/tree/7093fd616df2f8ff72e73aab8de629ace20e82fe) |
+| v4.4.1 | Dec 29, 2026 | Heal My Faith swapped in, fish at half speed | [`6f04b6a`](https://github.com/romellbermundo/raise-it-up/tree/6f04b6a0511f730adc026c05b9aa02843ca101fc) |
+| v4.4.0 | Dec 29, 2026 | Jesus, Take the Wheel and Use This Gospel (Remix) | [`ecf01a3`](https://github.com/romellbermundo/raise-it-up/tree/ecf01a35dc03586ec7b40184066ac78acd919e7a) |
+| v4.3.0 | Dec 29, 2026 | No-ad versions with backups | [`0dafd07`](https://github.com/romellbermundo/raise-it-up/tree/0dafd070fc02f754a70668a55291878c89b4f37e) |
+| v4.2.0 | Dec 28, 2026 | Plays in the page only, outside app buttons removed | [`79977f2`](https://github.com/romellbermundo/raise-it-up/tree/79977f2464d0dca2345c5426c3f2af7d9ac3fe63) |
+| v4.1.0 | Dec 28, 2026 | One-line title with the cross as the t | [`948c14e`](https://github.com/romellbermundo/raise-it-up/tree/948c14e773ee924f228ff527fc2f9960cdf36821) |
+| v4.0.0 | Dec 28, 2026 | Deep water look with an upright cross | [`66e82c4`](https://github.com/romellbermundo/raise-it-up/tree/66e82c4411127221610ddf91d17707f75492fe39) |
+| v3.0.1 | Dec 27, 2026 | Captions off, loading message | [`96588ec`](https://github.com/romellbermundo/raise-it-up/tree/96588ec2764fdbc4e485ffa5f7bc83f117a162af) |
+| v3.0.0 | Dec 27, 2026 | Songs play in the page, one after another | [`6d72e30`](https://github.com/romellbermundo/raise-it-up/tree/6d72e303c79331178dd4116fde7456d3ccac12f9) |
+| v2.0.0 | Dec 27, 2026 | Christian Jukebox: 60 songs, search, new README | [`43ba649`](https://github.com/romellbermundo/raise-it-up/tree/43ba6494fda7b4fcb4d6daabd4524fcb0b75055d) |
+| v1.0.0 | Dec 27, 2026 | First jukebox, one song | [`5450f7f`](https://github.com/romellbermundo/raise-it-up/tree/5450f7fc232a0fe6fac6f5cd308d6e28439d0abf) |
+
+To go back to one, open its link, copy `index.html` from there, and commit it to `main` as a new change. That way nothing in between is lost.
 
 ---
 
