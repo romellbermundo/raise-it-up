@@ -1,5 +1,7 @@
 # 🎶 Christian Jukebox
 
+[![Raise It Up worship stage](./.github/readme/banner.webp)](./.github/readme/banner-full.webp)
+
 <div align="center">
 
 **PICK A SONG. RAISE IT UP!**
