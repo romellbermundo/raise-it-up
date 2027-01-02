@@ -6,7 +6,9 @@
 
 **PICK A SONG. RAISE IT UP!**
 
-*Contemporary Christian and gospel favourites in one jukebox.*
+*Sixty-two contemporary Christian and gospel songs, one after another.*
+
+*For the kitchen, the drive and the quiet moments in between.*
 
 [🌐 Open Christian Jukebox](https://romellbermundo.github.io/raise-it-up/) · [📦 Source Code](https://github.com/romellbermundo/raise-it-up)
 
@@ -16,14 +18,17 @@
 
 ## 📑 Table of Contents
 
-- [About](#-about)
+- [About Christian Jukebox](#-about-christian-jukebox)
 - [How It Works](#-how-it-works)
-- [Features](#-features)
+- [Key Features](#-key-features)
 - [Song List](#-song-list)
+- [Song Not in the Playlist?](#-song-not-in-the-playlist)
 - [Getting Started](#-getting-started)
 - [Publishing on GitHub Pages](#-publishing-on-github-pages)
+- [Project Structure](#-project-structure)
+- [Technology](#-technology)
 - [Under the Hood](#-under-the-hood)
-- [Make It Yours](#-make-it-yours)
+- [Design Philosophy](#-design-philosophy)
 - [Privacy and Limitations](#-privacy-and-limitations)
 - [Credits](#-credits)
 - [Checkpoints](#-checkpoints)
@@ -31,47 +36,91 @@
 
 ---
 
-## 📖 About
+## 📖 About Christian Jukebox
 
-**Christian Jukebox** is a small web page with 62 songs: 22 of Romell's own picks and 40 more in the same style. Press Play once and the songs keep going. Most play as lyric videos, so the music starts without a long intro.
+**Imagine a jukebox that only plays songs of faith.** You press Play once and the praise carries on.
+
+It started with the Christian Music folder on Romell's phone. There are 22 of his own picks, and 40 more chosen to go with them. Most play as lyric videos, so the music starts without a long intro and everyone can sing along.
+
+It is one web page. Visitors don't install anything, create an account or sign in.
 
 ---
 
 ## 🔄 How It Works
 
 ```text
-OPEN THE PAGE
-      │
-      ▼
-  PRESS PLAY  ◄──────────┐
-      │                  │
-      ▼                  │
- SONG FINISHES           │
-      │                  │
-      ▼                  │
- NEXT SONG LOADS ────────┘
+        OPEN THE PAGE
+              │
+              ▼
+         PRESS PLAY  ◄───────────┐
+              │                  │
+              ▼                  │
+        SONG FINISHES            │
+              │                  │
+              ▼                  │
+       NEXT SONG LOADS ──────────┘
+              │
+              ▼  video not working?
+      TRY THE BACKUP VIDEO
+              │
+              ▼  still not working?
+      SKIP TO THE NEXT SONG
 ```
 
 ---
 
-## ✨ Features
+## ✨ Key Features
 
-- **▶ Autoplay next:** when a song ends, the next one starts. After the last, it loops to the first.
-- **⏭ Back and Next:** move through the list.
-- **🔀 Shuffle:** mix the order and start fresh.
-- **👆 Tap a title:** jump straight to any song.
-- **🔇 Almost no ads:** 60 of the 62 songs use a version that played without an ad when it was picked.
-- **⚠ Backup videos:** if a video stops working, the jukebox tries a second version, then moves on.
-- **📝 Lyric videos first:** 60 of the 62 songs use a lyric video.
-- **🔎 Search:** find a song by title or artist.
-- **🐟 Deep water design:** the "t" in the title is a gold cross, and a school of glowing fish circles the name. It swims faster while a song plays.
-- **🎵 Two lists:** "Your songs" and "More like these".
-- **📱 Made for phones:** large buttons, and on tall screens the video stays in view while you browse.
-- **🔗 Share with your friends:** one tap to share or copy the link.
+### ▶️ Nonstop Play
+
+When one song ends, the next begins. After the last one, the list starts over.
+
+### 🔀 Shuffle
+
+Mix the order and start fresh.
+
+### 👆 Your Choice, Anytime
+
+Use **Back** and **Next**, or tap any title to play it.
+
+### 🔎 Search
+
+Find a song by title or artist.
+
+### 📝 Lyric Videos First
+
+60 of the 62 songs use a lyric video.
+
+### 🔇 Almost No Ads
+
+60 of the 62 songs use a version that played without an ad when it was picked. The two exceptions are "Goodness of God" and "Your Way's Better".
+
+### 🛟 Backup Videos
+
+Most songs have a second version ready. If the first one stops working, the jukebox switches to it, and only then moves on.
+
+### 🐟 Deep Water Design
+
+The "t" in the title is a gold cross, and a school of glowing fish circles the name. They swim faster while a song plays.
+
+### 📱 Made for Phones
+
+Large buttons and a compact layout. On tall screens the video stays in view while you browse.
+
+### 🔗 Share with Your Friends
+
+One tap shares the link or copies it.
 
 ---
 
 ## 🎵 Song List
+
+**62 songs:** 22 under "Your songs" and 40 under "More like these".
+
+<details>
+<summary><b>Show the full playlist</b></summary>
+
+<br>
 
 ### Your songs
 
@@ -147,11 +196,102 @@ OPEN THE PAGE
 
 ♪ = not a lyric video. These use an official audio or performance video.
 
+</details>
+
+---
+
+## 🎤 Song Not in the Playlist?
+
+This is how a new song gets captured and added.
+
+```text
+   HEAR A SONG YOU LIKE
+            │
+            ▼
+   CAPTURE TITLE + ARTIST
+            │
+            ▼
+   ALREADY IN THE LIST? ── yes ──► JUST PLAY IT
+            │ no
+            ▼
+   FIND THE RIGHT VIDEO
+            │
+            ▼
+   ADD ONE LINE TO songs
+            │
+            ▼
+   TEST, UPDATE, COMMIT
+```
+
+### 1. Capture it
+
+Save the **title** and the **artist**. Any of these works:
+
+- A screenshot of your music player or folder.
+- The YouTube link.
+- The song name and who sings it, typed or spoken.
+
+The artist matters. This list already has two different songs called "Gratitude".
+
+### 2. Check the list
+
+Search the jukebox first, by title and then by artist, in case it's already there.
+
+### 3. Find the right video
+
+Search YouTube for the artist, the title and the word `lyrics`. Choose a video that passes these checks:
+
+| Check | What to look for |
+|---|---|
+| Right song | Same artist and version. Not a cover, karaoke, sped-up, slowed or AI copy |
+| Lyrics | A lyric video first, then official audio, then the music video |
+| No long intro | About the same length as the song itself |
+| No ads | It starts without an ad. Play it more than once, because ads vary |
+| Views | If several pass, take the one with the most views |
+| Plays on other sites | See the test below |
+
+To test that last one, put the video ID at the end of this address and open it:
+
+```text
+https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=VIDEO_ID
+```
+
+If you see the video's details, it should play in the jukebox. If you see an error such as "Unauthorized", pick another video.
+
+Then choose a **backup**: a popular version of the same song, even if it has ads.
+
+### 4. Add it
+
+The video ID is the 11 characters after `v=` in a YouTube link, or after `youtu.be/` in a short one. Add a line to `songs` in `index.html`:
+
+```js
+{title:"Song title",artist:"Artist",yt:"VIDEO_ID",alt:"BACKUP_ID"},
+{title:"Song title",artist:"Artist",yt:"VIDEO_ID",alt:"BACKUP_ID",pick:1},
+```
+
+- `yt` is the video that plays. `alt` is the backup, and you can leave it out.
+- Without `pick:1`, the song goes under "Your songs". Keep those lines together at the top of the list.
+- With `pick:1`, it goes under "More like these".
+
+### 5. Test it
+
+Run the page locally ([Option B](#-getting-started)), tap the song, and listen. Check that it's the right song, that it has sound, and that it fits with the songs around it.
+
+### 6. Save it
+
+Update the song list and the song counts in this README, add a line to the [Version History](#-version-history), then commit the change on its own so it becomes a checkpoint.
+
 ---
 
 ## 🚀 Getting Started
 
-No install, build step or account is needed. To run it on your computer (with Python 3):
+### Option A — Use the live website
+
+Visit **[Christian Jukebox](https://romellbermundo.github.io/raise-it-up/)** and press Play.
+
+### Option B — Run locally
+
+With Python 3 installed:
 
 ```bash
 git clone https://github.com/romellbermundo/raise-it-up.git
@@ -159,60 +299,89 @@ cd raise-it-up
 python3 -m http.server 8000
 ```
 
-Then open [http://localhost:8000](http://localhost:8000). If you double-click `index.html` instead, the button opens the live site, because YouTube's player expects a web address.
+Open [http://localhost:8000](http://localhost:8000). If you double-click `index.html` instead, the button opens the live site, because YouTube's player expects a web address.
 
 ---
 
 ## 🌐 Publishing on GitHub Pages
 
+There is nothing to build.
+
 1. Make the repository **Public** (needed for Pages on the free GitHub plan).
 2. Open **Settings → Pages**.
 3. Under **Source**, choose **Deploy from a branch**.
 4. Pick **main** and **/ (root)**, then **Save**.
-5. Wait a few minutes, then open the live link.
+
+After that, pushes to `main` update the site within a few minutes.
+
+---
+
+## 🏗️ Project Structure
+
+```text
+raise-it-up/
+├── .github/
+│   └── readme/
+│       ├── banner.webp
+│       └── banner-full.webp
+├── index.html        ← the whole app
+└── README.md
+```
+
+---
+
+## 🛠️ Technology
+
+| Layer | Technology |
+|---|---|
+| Interface | HTML, CSS, plain JavaScript |
+| Music and video | [YouTube IFrame Player API](https://developers.google.com/youtube/iframe_api_reference) |
+| Fish animation | HTML canvas, drawn in code |
+| Fonts | Righteous and Figtree, from Google Fonts |
+| Hosting | GitHub Pages |
+| Version control | Git and GitHub |
 
 ---
 
 ## 🔬 Under the Hood
 
-The code lives in `index.html`: HTML, CSS and plain JavaScript.
-
 | Piece | Job |
 |---|---|
-| `songs` | The list: title, artist, YouTube video ID |
+| `songs` | The list: title, artist, YouTube video ID and backup |
 | `order` | The play order, as positions in `songs` |
 | `cur` | The song in the window |
 | `show(i)` | Puts a song in the window |
 | `pick(i)` | Shows a song and plays it |
 | `step(n)` | Moves forward or back in `order`, wrapping around both ends |
 | `onStateChange` | Calls `step(1)` when a video ends |
-| `onError` | Skips a broken video, and stops after every song has failed |
+| `onError` | Tries the backup, then skips, and stops after every song has failed |
 | `sea` | The fish: `sea.on` while playing, `sea.boost` when a song is picked |
 | `filter()` | Hides the songs that don't match the search |
 
-**The key idea:** Shuffle rearranges `order`, not `songs`, so the list on screen stays put while the play order changes.
+**The key idea:** Shuffle rearranges `order`, not `songs`. The list on screen stays put while the play order changes. It uses a Fisher-Yates shuffle, which gives every order an equal chance.
 
-The player itself is the [YouTube IFrame Player API](https://developers.google.com/youtube/iframe_api_reference). Where it can't load, the page falls back to a button that opens the live site at the chosen song.
+Where YouTube's player can't load, the page shows a button that opens the live site at the chosen song.
 
 ---
 
-## 🎨 Make It Yours
+## 🎨 Design Philosophy
 
-Add a line to `songs` in `index.html`:
+**Modern, but reverent.**
 
-```js
-{title:"Song title",artist:"Artist",yt:"VIDEO_ID",pick:1},
-```
+- **The cross stays upright:** it stands still as the "t" in the name while everything else moves around it.
+- **Fish in deep water:** the fish is one of the oldest Christian symbols. Their feel was inspired by the opening of *The Chosen*, with original artwork.
+- **Stay in the music:** songs play right on the page, with no buttons leading to other apps.
+- **Easy to read:** deep sea colours, gold and coral, with big titles.
 
-- The video ID is the part after `v=` in a YouTube link.
-- `pick:1` puts the song under "More like these". Leave it out for "Your songs", and keep those lines at the top of the list.
+*Press Play, and let the songs do the rest.*
 
 ---
 
 ## 🔒 Privacy and Limitations
 
-- The page itself asks for no sign-in and saves nothing. The embedded YouTube player follows YouTube's own privacy terms and decides when ads appear, so that can change at any time. Fonts load from Google Fonts.
-- An internet connection is required to play songs.
+- The page asks for no sign-in and saves nothing. The embedded YouTube player follows YouTube's own privacy terms. Fonts load from Google Fonts.
+- YouTube decides when ads appear, so a song without ads today may have one later.
+- An internet connection is required.
 - Videos can be removed or blocked by their owners or by region.
 - Phones may pause playback when the screen locks or you switch apps.
 
@@ -228,7 +397,10 @@ Songs and videos belong to their artists, composers and publishers. This page on
 
 ## 🚩 Checkpoints
 
-Every version is saved as its own commit. Open a link to see all the files as they were at that point.
+<details>
+<summary><b>Open the project as it was at an earlier version</b></summary>
+
+<br>
 
 | Version | Date | What changed | Files |
 |---|---|---|---|
@@ -248,9 +420,16 @@ Every version is saved as its own commit. Open a link to see all the files as th
 
 To go back to one, open its link, copy `index.html` from there, and commit it to `main` as a new change. That way nothing in between is lost.
 
+</details>
+
 ---
 
 ## 🏷️ Version History
+
+### v4.5.3 — A new README
+
+- Rebuilt the README in the NEXUS 01 style, to match Pasko Jukebox.
+- Added the steps for capturing a song that isn't in the playlist.
 
 ### v4.5.2 — Back in the groove
 
@@ -285,6 +464,11 @@ To go back to one, open its link, copy `index.html` from there, and commit it to
 
 - The title is on one line in a new font, with the cross as its "t". The fish now circle the whole name.
 
+<details>
+<summary><b>Earlier versions</b></summary>
+
+<br>
+
 ### v4.0.0 — Deep water
 
 - New modern look: deep sea colours, a glowing arch and round player buttons.
@@ -309,3 +493,11 @@ To go back to one, open its link, copy `index.html` from there, and commit it to
 ### v1.0.0 — First spin
 
 - First jukebox, with one song: Holding On (Praise God) by Jon Reddick.
+
+</details>
+
+<div align="center">
+
+**Praise God! 🎶**
+
+</div>
